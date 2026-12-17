@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research Notes: How Your Screen Lies to You</title>
+  </head>
+  <body>
+    <h1>Research Notes: How Your Screen Lies to You</h1>
+
+    <hr />
+
+    <h2>Intro: The PenTile Matrix</h2>
+
+    <h4>1. The Core Illusion</h4>
+    <p>
+      When you look at a solid white or bright yellow icon on an OLED
+      smartphone, you aren't looking at uniform squares of light. Instead, you
+      are looking at an uneven checkerboard where tiny green dots outnumber red
+      and blue ones 2-to-1.
+    </p>
+
+    <h4>2. Why Engineers Designed It This Way</h4>
+    <ul>
+      <li>
+        Uneven Cone Distribution in the Retina: Inside the human eye,
+        color-detecting cone cells are not split 33% Red, 33% Green, 33% Blue.
+        Instead, roughly 64% are L-cones (Red), 32% are M-cones (Green), and
+        only 2% to 4% are S-cones.
+      </li>
+      <li>
+        Green Drives Perceived Sharpness: Your brain calculates brightness, edge
+        sharpness, and fine detail (luminance) almost entirely from your Red and
+        Green cones. especially Green, which sits right in the middle of the
+        visible spectrum where human sensitivity peaks. Blue contributes almost
+        nothing to perceived sharpness.
+      </li>
+      <li>
+        The Engineering Shortcut: Because your eye can't detect fine detail in
+        blue or red as easily as in green, display engineers realized they could
+        save space, power, and manufacturing cost by sharing red and blue
+        subpixels between neighboring pixels while giving every single pixel its
+        own dedicated green subpixel.
+      </li>
+    </ul>
+
+    <h4>3. How the Subpixel Grids Actually Work</h4>
+    <ul>
+      <li>
+        Traditional LCD (RGB Stripe): Every single pixel has three equal
+        rectangular bars: one Red, one Green, one Blue (3 subpixels per pixel).
+      </li>
+      <li>
+        OLED PenTile RGBG &amp; Diamond Pixel Layout: Introduced widely on the
+        Samsung Galaxy S4, each pixel only gets two subpixels: either
+        Red + Green or Blue + Green.
+      </li>
+      <li>
+        Why Diamonds and Ovals? Red and blue subpixels are shaped like tilted
+        diamonds and made physically larger (with blue slightly larger than red
+        because blue OLED organic material degrades faster over time). The tiny
+        oval green subpixels are squeezed into the diagonal gaps between them to
+        pack as many pixels per inch (PPI) as possible.
+      </li>
+      <li>
+        LCD RGBW Variant: Some LCD screens use a PenTile RGBW grid,
+        adding an unfiltered White (clear) subpixel so the backlight shines
+        straight through—boosting screen brightness without draining extra
+        battery.
+      </li>
+    </ul>
+
+    <h4>4. Reference Sources</h4>
+    <ul>
+      <li>
+        <a href="https://oled-info.com" target="_blank"
+          >OLED-Info — PenTile OLEDs: Introduction and Diamond Pixel
+          Breakdown</a
+        >
+      </li>
+      <li>
+        <a href="https://wikipedia.org" target="_blank"
+          >Wikipedia — PenTile Matrix Family &amp; Biomimicry</a
+        >
+      </li>
+    </ul>
+
+    <hr />
+
+    <h2>Part 1: sRGB Gamut Limits, True Cyan &amp; Tetrachromacy</h2>
+
+    <h4>1. The Core Illusion</h4>
+    <p>
+      Your phone claims it can display "16.7 million colors," yet it is
+      physically incapable of showing you pure, real-world cyan (like a tropical
+      ocean or a peacock feather). Meanwhile, a small percentage of humans have
+      a genetic mutation that lets them see 100 million colors, meaning every
+      digital screen looks broken and washed out to them.
+    </p>
+
+    <h4>2. Why Standard Screens Cannot Show "True Cyan"</h4>
+    <ul>
+      <li>
+        Cone Overlap Problem: Your three cone types don't respond to single
+        isolated wavelengths; their sensitivity curves overlap heavily. Pure
+        spectral cyan light (around 490nm) strongly stimulates your Green (M)
+        and Blue (S) cones while leaving your Red (L) cones almost completely
+        quiet.
+      </li>
+      <li>
+        The Monitor Hardware Trap: A screen doesn't have a 490nm cyan LED. To
+        fake cyan, it turns on its Green LED (~530nm) and Blue LED (~460nm)
+        together. However, 530nm green light is close enough to red that it
+        accidentally triggers your Red (L) cones too.
+      </li>
+      <li>
+        The Result: Because all three cones are firing slightly, your brain
+        interprets screen cyan as having a tiny bit of white mixed in—making it
+        permanently less saturated than real cyan in nature.
+      </li>
+      <li>
+        Mapping the "Forbidden Zone" (CIE 1931 Diagram): Scientists map every
+        color the human eye can see onto a horseshoe-shaped chart called the
+        CIE 1931 Chromaticity Diagram. A monitor's color range (like
+        sRGB or Adobe RGB) forms a triangle inside that horseshoe. Everything
+        outside the triangle is a real color your eyes can see in nature, but
+        your screen cannot produce.
+      </li>
+    </ul>
+
+    <h4>3. Tetrachromacy: Humans With Super-Vision</h4>
+    <ul>
+      <li>
+        How Normal Vision Works (Trichromacy): Three cone types (S, M, L), each
+        capable of detecting roughly 100 shades of intensity, combine
+        mathematically to let average humans distinguish about 1 million colors.
+      </li>
+      <li>
+        The Genetic Mutation: The genes for Red and Green cones sit on the X
+        chromosome. Because biological females have two X chromosomes, a
+        mutation on one X chromosome can give them a slightly shifted fourth
+        cone type (sensitive in the orange-yellow band between Red and Green).
+      </li>
+      <li>
+        100 Million Colors: With four active cone channels, functional
+        tetrachromats perceive subtle color variations inside what looks like a
+        single flat yellow or beige patch to everyone else. Because screens only
+        mix 3 primaries (R, G, B), they fail to stimulate that 4th cone
+        properly.
+      </li>
+    </ul>
+
+    <h4>4. Reference Sources</h4>
+    <ul>
+      <li>
+        <a href="https://eizoglobal.com" target="_blank"
+          >EIZO — Understanding Color Gamuts &amp; CIE Chromaticity Triangles</a
+        >
+      </li>
+      <li>
+        <a href="https://clevelandclinic.org" target="_blank"
+          >Cleveland Clinic — Tetrachromacy: Genetics &amp; Fourth Cone
+          Vision</a
+        >
+      </li>
+    </ul>
+
+    <hr />
+
+    <h2>Part 2: Living 80ms in the Past (Flash-Lag &amp; Chronostasis)</h2>
+
+    <h4>1. The Core Illusion</h4>
+    <p>
+      You never actually experience the present moment. Because biological
+      nerves are slow compared to fiber-optic cables, your conscious vision lags
+      roughly 80 to 100 milliseconds behind reality and your brain uses
+      predictive algorithms and memory editing to hide the lag.
+    </p>
+
+    <h4>2. The Flash-Lag Effect (How Your Brain Predicts the Future)</h4>
+    <ul>
+      <li>
+        The Experiment: Imagine a vertical bar moving smoothly across your
+        screen. At the exact millisecond it passes a stationary dot, the dot
+        flashes briefly. Even though both objects were at the
+        exact same X/Y coordinates at the moment of the flash, your
+        eyes clearly see the moving bar as being ahead of the flash.
+      </li>
+      <li>
+        Why It Happens (3 Competing Theories):
+        <ol>
+          <li>
+            Motion Extrapolation: Because neural signals take ~80ms to
+            travel from retina to visual cortex, your brain calculates the
+            moving bar's velocity and renders where it will be 80ms in the
+            future so you can catch moving objects in real life. Sudden flashes
+            have no trajectory, so they don't get pushed forward.
+          </li>
+          <li>
+            Differential Latency: The visual system processes
+            continuous, predictable motion slightly faster than sudden,
+            unexpected flashes.
+          </li>
+          <li>
+            Postdiction (Eagleman &amp; Sejnowski): Your brain doesn't
+            render frames live—it buffers ~80ms of incoming data after a flash
+            before deciding what picture to show your conscious mind.
+          </li>
+        </ol>
+      </li>
+      <li>
+        Real-World Delay Stats: In humans, it takes roughly 90ms from the moment
+        an object moves on your retina until your eye muscles even begin
+        accelerating to track it (monkeys react in under 60ms).
+      </li>
+    </ul>
+
+    <h4>3. Chronostasis (The Stopped-Clock Illusion)</h4>
+    <ul>
+      <li>
+        What You Experience: When you quickly glance over at an analog wall
+        clock or digital stopwatch, the very first second often seems to hang
+        frozen in time for noticeably longer than a normal second.
+      </li>
+      <li>
+        Saccadic Suppression: Whenever your eyes flick rapidly from one point to
+        another (a movement called a saccade), the camera feed would
+        look like a nauseating, blurry whip-pan. To protect you, your brain
+        deliberately shuts off conscious visual processing during the eye
+        movement.
+      </li>
+      <li>
+        Memory Backfilling: To prevent you from noticing dozens of brief
+        blackouts every minute, as soon as your eyes land on the clock, your
+        brain takes the clear image of the clock hand and pastes it backward in
+        time over the blank gap—stretching that first second by up to 500ms.
+      </li>
+    </ul>
+
+    <h4>4. Reference Sources</h4>
+    <ul>
+      <li>
+        <a href="https://wikipedia.org" target="_blank"
+          >Wikipedia — Flash-Lag Illusion &amp; Neural Delay Theories</a
+        >
+      </li>
+      <li>
+        <a href="https://nih.gov" target="_blank"
+          >PMC — The Flash-Lag Effect as a Motion-Based Predictive Shift</a
+        >
+      </li>
+    </ul>
+
+    <hr />
+
+    <h2>Part 3: The Human Eye FPS Myth &amp; Sample-and-Hold Motion Blur</h2>
+
+    <h4>1. The Core Illusion</h4>
+    <p>
+      Video screens never show actual motion—they flash rapid slideshows of
+      still images (60, 120, or 240 times per second). Meanwhile, the popular
+      internet myth that "the human eye can only see 30 or 60 FPS" is completely
+      false.
+    </p>
+
+    <h4>2. How Human Vision Differs From a Camera</h4>
+    <ul>
+      <li>
+        Continuous Analog Firing: Cameras chop time into discrete frames using a
+        mechanical or electronic shutter. Human eyes have no shutter and no
+        frame rate; millions of photoreceptors fire continuously and
+        independently whenever photons hit them.
+      </li>
+      <li>
+        Where "24 FPS" and "60 FPS" Came From: Early 1920s filmmakers settled on
+        24 FPS purely because film stock was expensive, 24 frames per second was
+        the bare minimum needed for synchronized sound and basic motion
+        continuity without choppy flickering.
+      </li>
+      <li>
+        Tested Human Limits: In U.S. Air Force visual perception experiments,
+        trained pilots successfully identified the silhouette of an aircraft
+        flashed on a dark screen for just 1/220th of a second (~4.5ms), proving
+        the brain processes visual spikes way faster than 60Hz.
+      </li>
+    </ul>
+
+    <h4>3. Why 240Hz Monitors Actually Look Sharper (Sample-and-Hold Blur)</h4>
+    <ul>
+      <li>
+        The "Sample-and-Hold" Problem: Unlike old bulky CRT TVs that flashed an
+        image and instantly faded to black, modern LCD and OLED monitors display
+        Frame #1 and keep it frozen on screen for the entire duration until
+        Frame #2 arrives.
+      </li>
+      <li>
+        Retinal Smearing (Blur Busters Law): When your eyes smoothly track a
+        moving character or cursor across your screen, your eyeballs move
+        continuously, but the image on the monitor stays frozen in one spot for
+        16.67ms (at 60Hz) before jumping to the next spot. That mismatch
+        physically smears the image across your retina.
+      </li>
+      <li>
+        The Math of High Refresh Rates: Increasing refresh rate cuts how long
+        each static frame is held on screen:
+        <ul>
+          <li>
+            60Hz: Frame held for 16.67 ms &rarr; Heavy motion blur
+          </li>
+          <li>
+            120Hz: Frame held for 8.33 ms &rarr; Half as much blur
+          </li>
+          <li>
+            240Hz: Frame held for 4.17 ms &rarr; 4x sharper moving
+            detail
+          </li>
+        </ul>
+      </li>
+      <li>
+        Black Frame Insertion (BFI): Gaming monitors and VR headsets often flash
+        a completely black frame between real frames. By turning the screen off
+        for half the refresh cycle, your eyes don't get smeared across a held
+        image—making fast-moving text and objects look razor-sharp even at lower
+        frame rates.
+      </li>
+    </ul>
+
+    <h4>4. Reference Sources</h4>
+    <ul>
+      <li>
+        <a href="https://blurbusters.com" target="_blank"
+          >Blur Busters — Blur Busters Law &amp; Sample-and-Hold Motion Blur</a
+        >
+      </li>
+      <li>
+        <a href="https://testufo.com" target="_blank"
+          >Blur Busters UFO Test — Interactive Black Frame Insertion Demo</a
+        >
+      </li>
+    </ul>
+
+    <hr />
+
+    <h2>
+      Part 4: Impossible Chimerical Colors (Hacking Your Opponent Neurons)
+    </h2>
+
+    <h4>1. The Core Illusion</h4>
+    <p>
+      Using a simple stare-and-shift trick on a normal RGB screen, you can
+      temporarily force your brain to see "forbidden" chimerical colors—such as
+      Stygian Blue (a color as dark as pitch black yet vividly blue) or
+      Self-Luminous Red (a red that looks brighter than pure white
+      paper).
+    </p>
+
+    <h4>2. Opponent-Process Theory (How Your Brain Wires Color)</h4>
+    <ul>
+      <li>
+        From 3 Cones to 3 Opposing Channels: Once your S, M, and L cones capture
+        light, neurons in your retina and visual cortex re-wire those signals
+        into three tug-of-war channels:
+        <ol>
+          <li>Red vs. Green Channel</li>
+          <li>Blue vs. Yellow Channel (where Yellow = Red + Green combined)</li>
+          <li>Black vs. White Channel (Luminance/Brightness)</li>
+        </ol>
+      </li>
+      <li>
+        Why You Never See "Reddish-Green": A single opponent neuron fires faster
+        for Red and slows down below its resting baseline for Green. Because a
+        neuron cannot fire rapidly and slowly at the exact same instant, normal
+        physics forbids you from seeing reddish-green or yellowish-blue.
+      </li>
+    </ul>
+
+    <h4>3. How to Short-Circuit the Wiring (Cone Fatigue)</h4>
+    <ul>
+      <li>
+        Photopigment Bleaching: If you stare at a bright, saturated color (like
+        neon yellow) for 15-20 seconds without moving your eyes, the
+        light-sensitive chemicals inside your Red and Green cones get
+        temporarily exhausted ("bleached").
+      </li>
+      <li>
+        Negative Afterimages: When you immediately shift your gaze to a neutral
+        surface, those tired cones under-fire, causing the opponent neuron to
+        swing wildly in the opposite direction—generating an artificial color
+        signal that no real light beam could ever produce.
+      </li>
+      <li>
+        The Three Chimerical Colors (Discovered by Paul Churchland):
+        <ul>
+          <li>
+            Stygian Blue: Stare at bright yellow, then look at pitch black
+            (#000000). Your Black-White channel reports
+            zero brightness (pitch black), while your fatigued
+            Blue-Yellow channel fires a strong Blue signal—producing an
+            impossible dark-yet-vivid blue.
+          </li>
+          <li>
+            Self-Luminous Red: Stare at bright cyan, then look at pure white
+            (#FFFFFF). Your brightness channel hits maximum white,
+            while fatigued green/blue cones push the Red channel past
+            100%, making red appear to glow brighter than the white background.
+          </li>
+          <li>
+            Hyperbolic Orange: Stare at bright cyan, then look at pure
+            orange—pushing orange saturation outside the physical boundary of
+            human color space.
+          </li>
+        </ul>
+      </li>
+    </ul>
+
+    <h4>4. Reference Sources</h4>
+    <ul>
+      <li>
+        <a href="https://littlecms.com" target="_blank"
+          >Little CMS — On Chimerical Colors &amp; Exact Hex Setups</a
+        >
+      </li>
+      <li>
+        <a href="https://wikipedia.org" target="_blank"
+          >Wikipedia — Impossible Colors &amp; Opponent-Process Theory</a
+        >
+      </li>
+    </ul>
+    <p>Note: I have used AI to organise and better phrase my notes to make them more understandable for everyone.</p>
+  </body>
+</html>
