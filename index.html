@@ -385,29 +385,219 @@
       </p>
       <p>
         If you want to experience Chronostasis, I want you to look at the + icon
-        for 3 seconds and then immediately look at the timer on the right:
+        for 3 seconds and then immediately look at the timer on the left:
       </p>
       <div class="timer">
         <p>+</p>
         <img src="imgs/timer.gif" alt="timer" />
       </div>
-      <p>So, don't panic when you see a loading website stuck for a few milliseconds, that's probably chronostasis. But if it takes longer, get to some optimisation bro.</p>
+      <p>
+        So, don't panic when you see a loading website stuck for a few
+        milliseconds, that's probably chronostasis. But if it takes longer, get
+        to some optimisation bro.
+      </p>
     </section>
     <hr />
     <section class="part3">
       <h2>Part 3: The Human Eye FPS Myth &amp; Sample-and-Hold Motion Blur</h2>
-      <p></p>
-      <div></div>
+      <p>
+        In the previous section, we talked about how screens never show actual
+        motion, they just flash rapid slideshows of still images (usually 60,
+        120, or even 240 images per second). We call this Frames Per Second, or
+        FPS.
+      </p>
+      <p>
+        Now, there is a super popular myth that the human eye can only see 30 or
+        60 FPS. Apparently that's completely wrong! Early 1920s filmmakers
+        settled on 24 FPS purely because film stock was expensive, and 24 frames
+        per second was the bare minimum needed for synchronized sound without
+        choppy flickering. So just like the blue subpixel shortcut from earlier,
+        what we consider standard today actually started out as a way to save
+        money.
+      </p>
+      <p>
+        In reality, the human eye doesn't even have a shutter or a frame rate.
+        Instead, millions of photoreceptors fire continuously whenever photons
+        hit them. In U.S. Air Force experiments, trained pilots even spotted the
+        silhouette of a plane flashed on a dark screen for just 1/220th of a
+        second (~4.5ms) proving your brain processes visual spikes way faster
+        than 60Hz.
+      </p>
+      <p>
+        "Okay, so if my eyes don't have an FPS limit, why does a 240Hz gaming
+        monitor actually look sharper than a 60Hz one?", you might ask! (Or you
+        might not)
+      </p>
+      <p>
+        Well, that's because of something called Sample-and-Hold Motion Blur.
+        Unlike old bulky CRT TVs that flashed an image and instantly faded to
+        black, modern LCD and OLED screens display Frame #1 and keep it frozen
+        on screen until Frame #2 arrives. When your eyes track a moving object
+        across the glass, your eyeballs move smoothly, but the picture stays
+        stuck in one spot for 16.67ms (at 60Hz) before jumping to the next spot.
+        That mismatch physically smears the image across your retina!
+      </p>
+      <p>
+        Increasing the refresh rate simply cuts down how long each frozen frame
+        stays stuck on screen:
+      </p>
+      <ul>
+        <li>60Hz: Frame held for 16.67 ms &rarr; Heavy motion blur</li>
+        <li>120Hz: Frame held for 8.33 ms &rarr; Half as much blur</li>
+        <li>
+          240Hz: Frame held for 4.17 ms &rarr; 4&times; sharper moving detail
+        </li>
+      </ul>
+      <p>
+        To fight this blur even more, some gaming monitors and VR headsets flash
+        a pitch-black frame between real frames (called Black Frame Insertion),
+        wiping the image clean so your eyes don't get smeared across a held
+        picture.
+      </p>
+      <p>
+        And because screens chop smooth motion into discrete snapshots like
+        this, things get really trippy when a spinning object syncs up with your
+        screen's refresh rate—causing it to freeze in mid-air or spin backward!
+        Try it out yourself below:
+      </p>
+
+      <div class="lab-card">
+        <div class="lab-head">
+          <button onclick="freezeWheelPreset()">Auto-Freeze Wheel</button>
+        </div>
+        <canvas id="wheelCanvas" width="700" height="220"></canvas>
+        <div class="controls">
+          <div class="control-row">
+            <label for="rpmSlider">Wheel Spin Speed</label>
+            <input type="range" id="rpmSlider" min="1" max="15" value="6" />
+            <span class="val-pill" id="rpmVal">6 RPS</span>
+          </div>
+          <div class="control-row">
+            <label for="fpsSlider">Simulated Screen FPS</label>
+            <input type="range" id="fpsSlider" min="5" max="60" value="60" />
+            <span class="val-pill" id="fpsVal">60 FPS</span>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        The wheel above freezes when the rotations per second (RPS) is set to 5
+        at 30 FPS. This is because the wheel has six spokes, so:
+        <br />
+        <code>6 * 5 = 30</code>
+        <br />
+        This implies that 30 spokes pass through a point every second. Since
+        this also matches the frame rate of 30 FPS, every new frame catches a
+        spoke in the exact same spot, making the wheel look completely stuck!
+      </p>
+      <p>
+        You can also try and freeze the wheel at 60 FPS! (Hint: set RPS to 10!)
+      </p>
     </section>
+
     <hr />
     <section class="part4">
       <h2>Part 4: Impossible Chimerical Colors</h2>
-      <p></p>
-      <div></div>
+      <p>
+        Coming to the last part, We loop back to <span class="v">C</span
+        ><span class="i">O</span><span class="b">L</span><span class="g">O</span
+        ><span class="y">R</span><span class="r">S</span>.
+      </p>
+      <p>This one's not really a lie but more like a trick.</p>
+      <p>
+        In a previous part, we read about people with super vision. Now, you can
+        also become one, temporarily!
+      </p>
+      <p>
+        Using a simple stare and shift trick on a normal RGB screen, you can
+        temporarily force your brain to see forbidden chimerical colors, such as
+        Stygian Blue (a color as dark as pitch black yet vividly blue) or
+        Self-Luminous Red (a red that looks brighter than pure white paper).
+      </p>
+      <p>
+        Before we get some super powers though, we need to understand how it
+        actually works.
+      </p>
+      <p>
+        Once your S, M, and L cones capture light, neurons in your retina and
+        visual cortex re-wire those signals into three tug-of-war channels:
+      </p>
+      <ol>
+        <li>Red vs. Green Channel</li>
+        <li>Blue vs. Yellow Channel</li>
+        <li>Black vs. White Channel</li>
+      </ol>
+      <p>
+        Have you ever wondered why you have never actually seen a reddish-green
+        color? That is because a single opponent neuron fires faster for Red and
+        slows down below its resting baseline for Green. Because a neuron cannot
+        fire rapidly and slowly at the exact same instant, normal physics
+        forbids you from seeing reddish-green or yellowish-blue.
+      </p>
+      <p><span class="white">BUT</span> as promised</p>
+      <p>
+        I will show you how you can hallucinate those forbidden colors. (No
+        drugs involved!)
+      </p>
+      <p>
+        If you stare at a bright, saturated color (like neon yellow) for 15-20
+        seconds without moving your eyes, the light-sensitive chemicals inside
+        your Red and Green cones get temporarily exhausted.
+      </p>
+      <p>
+        When you immediately shift your gaze to a neutral surface, those tired
+        cones under-fire, causing the opponent neuron to swing wildly in the
+        opposite direction—generating an artificial color signal that no real
+        light beam could ever produce.
+      </p>
+      <p>These are the ways you can hallucinate chimerical colors:</p>
+      <ul>
+        <li>
+          Stygian Blue: Stare at bright yellow, then look at pitch black
+          (#000000). Your Black-White channel reports zero brightness, while
+          your fatigued Blue-Yellow channel fires a strong Blue signal,
+          producing an impossible dark yet vivid blue.
+        </li>
+        <li>
+          Self-Luminous Red: Stare at bright cyan, then look at pure white
+          (#FFFFFF). Your brightness channel hits maximum white, while fatigued
+          green/blue cones push the Red channel past 100%, making red appear to
+          glow brighter than the white background.
+        </li>
+        <li>
+          Hyperbolic Orange: Stare at bright cyan, then look at pure orange,
+          pushing orange saturation outside the physical boundary of human color
+          space.
+        </li>
+      </ul>
+      <div class="lab-card">
+        <div class="lab-head">
+          <span class="lab-txt">Let's look at Stygian Blue:</span>
+          <button id="startChimeraBtn" onclick="startChimeraTest()">
+            Start 15s Cone Exhaustion Test
+          </button>
+        </div>
+        <p id="chimeraInstruction" style="font-size: 0.9rem">
+          Click <strong>Start</strong>, then stare directly at the black
+          <strong>+</strong> cross without moving your eyes until the timer hits
+          zero.
+        </p>
+        <div class="chimera-stage" id="chimeraStage">
+          <div class="chimera-disc" id="chimeraDisc">
+            <div class="fixation-cross" id="chimeraCross">+</div>
+          </div>
+          <div id="chimeraTimer">Ready (15s)</div>
+        </div>
+      </div>
+      <p>
+        And that's it! You started as a normal human being with basic knowledge
+        and now you are ending this as a super human who can see colors beyond
+        the spectrum. How cool is that!!
+      </p>
+      <p>Hope you enjoyed!</p>
     </section>
-    <hr />
-    <section>
-      <a href="research.html">Refer to my notes and rescources here.</a>
+    <section class="end">
+      <a href="research.html">Refer to my notes and rescources here &rarr;</a>
     </section>
   </body>
   <script src="script.js" defer></script>

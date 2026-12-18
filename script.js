@@ -13,6 +13,16 @@ const flCtx = flCanvas.getContext("2d");
 let barX = 0;
 let showAlignLine = false;
 
+const wheelCanvas = document.getElementById("wheelCanvas");
+const wCtx = wheelCanvas.getContext("2d");
+const rpmSlider = document.getElementById("rpmSlider");
+const fpsSlider = document.getElementById("fpsSlider");
+let wheelAngle = 0;
+let lastRenderTime = 0;
+const spokes = 6;
+
+let chimeraInterval = null;
+
 function setSubpixelMode(mode) {
   subpixelMode = mode;
   document
@@ -38,10 +48,6 @@ function drawMicroscope() {
     mCtx.beginPath();
     mCtx.arc(w / 2, h / 2, 65 + zoom * 50, 0, Math.PI * 2);
     mCtx.fill();
-
-    mCtx.fillStyle = "#050608";
-    mCtx.font = "bold 18px system-ui";
-    mCtx.textAlign = "center";
     return;
   }
 
@@ -163,8 +169,6 @@ function triggerScreenYellowTrick() {
 );
 updateRGB();
 
-
-
 function toggleFlashGuide() {
   showAlignLine = !showAlignLine;
   document.getElementById("revealFlashBtn").textContent = showAlignLine
@@ -183,7 +187,7 @@ function animateFlashLag() {
   barX += 10;
   if (barX > w + 40) barX = -40;
 
-  const isAligned = Math.abs(barX - centerX) < 6;
+  const isAligned = Math.abs(barX - centerX) <= 6;
 
   if (showAlignLine) {
     flCtx.strokeStyle = "rgba(250, 204, 21, 0.35)";
@@ -213,3 +217,94 @@ function animateFlashLag() {
   requestAnimationFrame(animateFlashLag);
 }
 animateFlashLag();
+
+function freezeWheelPreset() {
+  rpmSlider.value = 5;
+  fpsSlider.value = 30;
+  document.getElementById("rpmVal").textContent = "5 RPS";
+  document.getElementById("fpsVal").textContent = "30 FPS";
+}
+
+rpmSlider.addEventListener("input", () => {
+  document.getElementById("rpmVal").textContent = rpmSlider.value + " RPS";
+});
+fpsSlider.addEventListener("input", () => {
+  document.getElementById("fpsVal").textContent = fpsSlider.value + " FPS";
+});
+
+function loopWheel(timestamp) {
+  const targetFPS = parseInt(fpsSlider.value, 10);
+  const rps = parseInt(rpmSlider.value, 10);
+  const interval = 1000 / targetFPS;
+
+  if (timestamp - lastRenderTime >= interval - 2) {
+    lastRenderTime = timestamp;
+
+    wheelAngle += (rps / targetFPS) * Math.PI * 2;
+
+    const w = wheelCanvas.width;
+    const h = wheelCanvas.height;
+    const cx = w / 2;
+    const cy = h / 2;
+    const radius = 82;
+
+    wCtx.fillStyle = "#050608";
+    wCtx.fillRect(0, 0, w, h);
+
+    wCtx.strokeStyle = "#8fa189";
+    wCtx.lineWidth = 6;
+    wCtx.beginPath();
+    wCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+    wCtx.stroke();
+
+    for (let i = 0; i < spokes; i++) {
+      const a = wheelAngle + (i * Math.PI * 2) / spokes;
+      wCtx.strokeStyle = "#e4ede0";
+      wCtx.lineWidth = 4;
+      wCtx.beginPath();
+      wCtx.moveTo(cx, cy);
+      wCtx.lineTo(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius);
+      wCtx.stroke();
+    }
+  }
+
+  requestAnimationFrame(loopWheel);
+}
+requestAnimationFrame(loopWheel);
+
+function startChimeraTest() {
+  clearInterval(chimeraInterval);
+  const stage = document.getElementById("chimeraStage");
+  const disc = document.getElementById("chimeraDisc");
+  const cross = document.getElementById("chimeraCross");
+  const timerText = document.getElementById("chimeraTimer");
+  const instr = document.getElementById("chimeraInstruction");
+
+  let secondsLeft = 15;
+  stage.style.backgroundColor = "#111311";
+  disc.style.backgroundColor = "#facc15";
+  disc.style.boxShadow = "0 0 25px rgba(250, 204, 21, 0.25)";
+  cross.style.color = "#000000";
+  timerText.style.color = "#93a68c";
+  timerText.textContent = `Keep staring at + (${secondsLeft}s)`;
+  instr.innerHTML =
+    "Do not move your eyes! Exhausting your Red &amp; Green cones...";
+
+  chimeraInterval = setInterval(() => {
+    secondsLeft--;
+    if (secondsLeft > 0) {
+      timerText.textContent = `Keep staring at + (${secondsLeft}s)`;
+    } else {
+      clearInterval(chimeraInterval);
+      stage.style.backgroundColor = "#000000";
+      disc.style.backgroundColor = "transparent";
+      disc.style.boxShadow = "none";
+      cross.style.color = "#2a302a";
+      timerText.style.color = "#8fa189";
+      timerText.textContent =
+        "Keep staring at +! You will spot a dark bluish orb in place of the yellow circle.";
+      instr.innerHTML =
+        "<strong>That's Stygian Blue!</strong> Your screen is outputting pure #000000 black, yet your fatigued cones project a vivid blue darker than black.";
+    }
+  }, 1000);
+}
