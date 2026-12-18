@@ -74,29 +74,344 @@ body {
   align-self: self-start;
 }
 
-hr{
-    width: 80%;
-    margin: 0 auto;
+hr {
+  width: 80%;
+  margin: 0 auto;
 }
 
-.contents, .into, .part1, .part2, .part3, .part4, .part5{
-    max-width: 80%;
-    margin: 0 auto;
+.contents,
+.intro,
+.part1,
+.part2,
+.part3,
+.part4,
+.part5 {
+  max-width: 80%;
+  margin: 0 auto;
 }
 
-.contents{
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-    line-height: 2.3rem;
+.contents {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 2.3rem;
 }
 
-.contents h2{
-    font-size: clamp(1.5rem, 4vw, 2.8rem);
-    margin-bottom: 24px;
+.contents h2 {
+  font-size: clamp(1.5rem, 4vw, 2.8rem);
+  margin-bottom: 24px;
 }
 
-.contents ol{
-    font-size: 1.2rem;
-    margin-bottom: 32px;
+.contents ol {
+  font-size: 1.2rem;
+  margin-bottom: 32px;
+}
+
+.intro {
+  max-width: 800px;
+  margin: 0 auto 60px;
+  padding: 20px;
+}
+
+.intro h2 {
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #e4ede0;
+  border-bottom: 2px solid #8fa189;
+  padding-bottom: 10px;
+  margin-bottom: 24px;
+}
+
+.into-img {
+  background-color: #161816;
+  border: 2px solid #8fa189;
+  box-shadow: 6px 6px 0px #0d0f0d;
+  padding: 12px;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.intro-img img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  display: block;
+  border: 1px solid #3a4238;
+  margin-bottom: 10px;
+}
+
+.intro-img span {
+  display: block;
+  font-size: 0.85rem;
+  color: #93a68c;
+  letter-spacing: 0.04em;
+  margin-bottom: 16px;
+}
+
+.intro p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #dce2da;
+  margin-bottom: 18px;
+}
+
+.lab-card {
+  background-color: #161816;
+  border: 2px solid #8fa189;
+  box-shadow: 8px 8px 0px #0d0f0d;
+  padding: 22px;
+  margin-top: 32px;
+}
+
+.lab-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.lab-txt {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #e4ede0;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-group button {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  background-color: #222622;
+  color: #93a68c;
+  border: 1px solid #8fa189;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-group button:hover {
+  background-color: #2c332c;
+  color: #e4ede0;
+}
+
+.btn-group button.active {
+  background-color: #8fa189;
+  color: #111311;
+  box-shadow: 3px 3px 0px #0d0f0d;
+}
+
+#microscopeCanvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  background-color: #0b0c0b;
+  border: 1px solid #3a4238;
+}
+
+.controls {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed #3a4238;
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.control-row label {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: #93a68c;
+}
+
+.control-row input[type="range"] {
+  flex: 1;
+  accent-color: #8fa189;
+  cursor: pointer;
+}
+
+.val-pill {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #e4ede0;
+  background-color: #222622;
+  border: 1px solid #8fa189;
+  padding: 4px 10px;
+  min-width: 54px;
+  text-align: center;
+}
+
+.part1 {
+  max-width: 800px;
+  margin: 0 auto 60px;
+  padding: 20px;
+}
+
+.part1 h2 {
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #e4ede0;
+  border-bottom: 2px solid #8fa189;
+  padding-bottom: 10px;
+  margin-bottom: 24px;
+}
+
+.part1 p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #dce2da;
+  margin-bottom: 18px;
+}
+
+.white {
+  color: #fff;
+}
+
+.cyan {
+  color: cyan;
+  font-weight: 800;
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+  letter-spacing: 0.04em;
+}
+
+.cie img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  background-color: #e2e2e2;
+  border: 1px solid #3a4238;
+  padding: 10px;
+  display: block;
+}
+
+.lab-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.lab-txt {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #e4ede0;
+}
+
+.lab-head button {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  background-color: #222622;
+  color: #dce6d5;
+  border: 1px solid #8fa189;
+  box-shadow: 3px 3px 0px #0d0f0d;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.lab-head button:hover {
+  background-color: #8fa189;
+  color: #111311;
+}
+
+.rgb-stage {
+  position: relative;
+  height: 240px;
+  background-color: #000000;
+  border: 1px solid #3a4238;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.light-circle {
+  position: absolute;
+  width: 135px;
+  height: 135px;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  transition: opacity 0.05s linear;
+}
+
+#c-red {
+  background: rgb(255, 0, 0);
+  transform: translate(-36px, -24px);
+}
+
+#c-green {
+  background: rgb(0, 255, 0);
+  transform: translate(36px, -24px);
+}
+
+#c-blue {
+  background: rgb(0, 0, 255);
+  transform: translate(0px, 36px);
+}
+
+.challenge-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.target-pill {
+  font-size: 0.78rem;
+  padding: 5px 10px;
+  background-color: #111311;
+  border: 1px solid #3a4238;
+  color: #93a68c;
+}
+
+.target-pill.done {
+  border-color: #4ade80;
+  color: #4ade80;
+  background-color: rgba(74, 222, 128, 0.12);
+  box-shadow: 2px 2px 0px #0d0f0d;
+}
+
+.cone-bars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed #3a4238;
+}
+
+.cone-box {
+  background-color: #111311;
+  border: 1px solid #3a4238;
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.bar-track {
+  height: 95px;
+  width: 26px;
+  background-color: #1c201c;
+  border: 1px solid #3a4238;
+  margin: 10px auto;
+  display: flex;
+  align-items: flex-end;
+}
+
+.bar-fill {
+  width: 100%;
+  transition: height 0.1s ease;
 }

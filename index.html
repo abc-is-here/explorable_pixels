@@ -24,49 +24,263 @@
         <li>Intro: The PenTile Matrix</li>
         <li>Part 1: sRGB Gamut Limits, True Cyan &amp; Tetrachromacy</li>
         <li>Part 2: Living 80ms in the Past (Flash-Lag &amp; Chronostasis)</li>
-        <li>Part 3: The Human Eye FPS Myth &amp; Sample-and-Hold Motion Blur</li>
+        <li>
+          Part 3: The Human Eye FPS Myth &amp; Sample-and-Hold Motion Blur
+        </li>
         <li>Part 4: Impossible Chimerical Colors</li>
       </ol>
     </section>
     <hr />
     <section class="intro">
-      <span></span>
-      <h2></h2>
-      <p></p>
-      <div></div>
+      <h2>Intro: The PenTile Matrix</h2>
+      <div class="intro-img">
+        <img src="imgs/pentil_matrix.jpg" alt="This is a pentile matrix" />
+        <span>This is what a pentile matrix looks like!!</span>
+      </div>
+      <p>
+        What if I tell you that your favourite color is actually not real?
+        Shocking!! Right?
+      </p>
+      <p>
+        Well, You see, when you look at a solid white or a bright yellow color
+        on your screen, you are actually looking at a ton of tiny red, blue and
+        green dots.
+      </p>
+      <p>
+        Fun Fact: There are twice as many green dots on your screen as there are
+        red and blue dots! Because human eyes evolved in green forests, almost
+        96% of your color cones are green and red. Only 3 ~ 4% detect blue.
+        Basically, the color detecting cells in the human eye are not divided
+        equally, instead, 64% are red (called L-cones), 32% are green (called
+        M-cones) and the rest are blue (called S-cones). Your brain calculates
+        brightness, edge sharpness, and fine detail (luminance) almost entirely
+        from your Red and Green cones. especially Green, which sits right in the
+        middle of the visible spectrum where human sensitivity peaks. Blue
+        contributes almost nothing to perceived sharpness.
+      </p>
+      <p>
+        Engineers exploited this human biology and realised that they could save
+        space and manufacturing costs by sharing red and blue subpixels between
+        neighboring pixels while giving every single pixel its own dedicated
+        green subpixel. Thus, came into being The OLED Pentile screens!
+      </p>
+      <p>
+        Traditional LCD screens use a stripe pixel which has three equal
+        rectangular bars: One red, One green and One Blue (3 subpixels per
+        pixel).
+      </p>
+      <p>
+        OLED PenTile RGBG &amp; Diamond Pixel Layout was introduced widely on
+        the Samsung Galaxy S4, each pixel only gets two subpixels: either Red +
+        Green or Blue + Green.
+      </p>
+      <p>
+        Now, you might have noticed the Diamond and Oval shapes. Red and blue
+        subpixels are shaped like tilted diamonds and made physically larger
+        (with blue slightly larger than red because blue OLED organic material
+        degrades faster over time). The tiny oval green subpixels are squeezed
+        into the diagonal gaps between them to pack as many pixels per inch
+        (PPI) as possible.
+      </p>
+      <div class="lab-card">
+        <div class="lab-head">
+          <span class="lab-txt"
+            >Try dragging the slider below to find out how yellow is made using
+            an Oled Pentile matrix and a LCD Stripe matrix:</span
+          >
+          <div class="btn-group">
+            <button
+              id="btn-pentile"
+              class="active"
+              onclick="setSubpixelMode('pentile')"
+            >
+              OLED PenTile (RGBG)
+            </button>
+            <button id="btn-stripe" onclick="setSubpixelMode('stripe')">
+              LCD Stripe (RGB)
+            </button>
+          </div>
+        </div>
+        <canvas id="microscopeCanvas" width="700" height="230"></canvas>
+        <div class="controls">
+          <div class="control-row">
+            <label for="zoomSlider">Magnification</label>
+            <input type="range" id="zoomSlider" min="1" max="45" value="1" />
+            <span class="val-pill" id="zoomVal">1x</span>
+          </div>
+        </div>
+      </div>
     </section>
     <hr />
     <section class="part1">
-      <span></span>
-      <h2></h2>
-      <p></p>
-      <div></div>
+      <h2>Part 1: sRGB Gamut Limits, True Cyan &amp; Tetrachromacy</h2>
+      <p>
+        Your phone claims to show 16.7 Million colors!! BUT THAT'S A
+        <span class="white">WHITE</span> LIE.
+      </p>
+      <p>
+        For example, your phone is incapable of showing a true Cyan color (Like
+        in an ocean or on a peacock's feather).
+      </p>
+      <p>
+        Some humans do have a rare genetic mutation that let's them see around a
+        100 million colors, but, this also makes the screens look washed out to
+        them. We will get to this soon, but first,
+        <span class="cyan">CYAN</span>
+      </p>
+      <p>
+        Why does a screen not show <span class="cyan">Cyan</span>? I mean you
+        can see the text glowing with a cyan color... Well, actually, that's not
+        Cyan at all!! That's just a color that resembles cyan.
+      </p>
+      <p>
+        The truth is, our three cone types don't respond to single isolated
+        wavelengths. Their sensitivity curves overlap heavily. Pure spectral
+        cyan light (around 490nm) strongly stimulates the Green (M) and Blue (S)
+        cones while leaving the Red (L) cones almost completely quiet.
+      </p>
+      <p>
+        A screen doesn't have a 490nm cyan LED. To fake cyan, it turns on its
+        Green LED (~530nm) and Blue LED (~460nm) together. However, 530nm green
+        light is close enough to red that it accidentally triggers your Red (L)
+        cones too. Thus, Because all three cones are firing slightly, our brain
+        interprets screen cyan as having a tiny bit of white mixed in—making it
+        permanently less saturated than real cyan in nature.
+      </p>
+      <div class="cie">
+        <p>
+          Fun Fact: Scientists map every color the human eye can see onto a
+          horseshoe-shaped chart called the CIE 1931 Chromaticity Diagram. A
+          monitor's color range (like sRGB or Adobe RGB) forms a triangle inside
+          that horseshoe. Everything outside the triangle is a real color your
+          eyes can see in nature, but your screen cannot produce.
+        </p>
+        <img
+          src="imgs/cie_comparison.webp"
+          alt="CIE comparison for different gamuts"
+        />
+      </div>
+      <p>
+        By the way, do you know that some humans are born with super vision!
+        Yep, this is the same genetic mutation we talked about earlier, and No,
+        they cannot peak through walls or shoot lasers, but they can actually
+        see a lot more colors than anyone else. This is known as Tetrachromacy.
+      </p>
+      <p>
+        A normal human is a trichromate, that is, most of us have three cone
+        types (S, M, L), each capable of detecting roughly 100 shades of
+        intensity, combine mathematically to let average humans distinguish
+        about 1 million colors.
+      </p>
+      <p>
+        But for a tetrachromate, they have a fourth cone! The genes for Red and
+        Green cones sit on the X chromosome. Because biological females have two
+        X chromosomes, a mutation on one X chromosome can give them a slightly
+        shifted fourth cone type (sensitive in the orange-yellow band between
+        Red and Green). So yeah, it is more common in females than in males.
+        With four active cone channels, functional tetrachromats perceive subtle
+        color variations inside what looks like a single flat yellow or beige
+        patch to everyone else. Because screens only mix 3 primaries (R, G, B),
+        they fail to stimulate that 4th cone properly.
+      </p>
+      <div class="lab-card">
+        <div class="lab-head">
+          <span class="lab-txt">Try adding different cones to make different colors:</span>
+          <button onclick="triggerScreenYellowTrick()">
+            Simulate Fake Yellow
+          </button>
+        </div>
+        <div class="rgb-stage">
+          <div class="light-circle" id="c-red"></div>
+          <div class="light-circle" id="c-green"></div>
+          <div class="light-circle" id="c-blue"></div>
+        </div>
+
+        <div class="challenge-pills">
+          <span class="target-pill" id="goal-yellow"
+            >Target 1: Make Yellow (R+G)</span
+          >
+          <span class="target-pill" id="goal-cyan"
+            >Target 2: Make Cyan (G+B)</span
+          >
+          <span class="target-pill" id="goal-magenta"
+            >Target 3: Invent Magenta (R+B)</span
+          >
+          <span class="target-pill" id="goal-white"
+            >Target 4: Make Pure White</span
+          >
+        </div>
+
+        <div class="controls">
+          <div class="control-row">
+            <label style="color: #f87171">Red Subpixel (620nm)</label>
+            <input type="range" id="rSlider" min="0" max="255" value="255" />
+            <span class="val-pill" id="rVal">255</span>
+          </div>
+          <div class="control-row">
+            <label style="color: #4ade80">Green Subpixel (530nm)</label>
+            <input type="range" id="gSlider" min="0" max="255" value="0" />
+            <span class="val-pill" id="gVal">0</span>
+          </div>
+          <div class="control-row">
+            <label style="color: #60a5fa">Blue Subpixel (460nm)</label>
+            <input type="range" id="bSlider" min="0" max="255" value="0" />
+            <span class="val-pill" id="bVal">0</span>
+          </div>
+        </div>
+
+        <div class="cone-bars">
+          <div class="cone-box">
+            <div style="font-size: 0.8rem; color: #f87171">L-Cone (Red)</div>
+            <div class="bar-track">
+              <div
+                class="bar-fill"
+                id="coneL"
+                style="background: #ef4444; height: 85%"
+              ></div>
+            </div>
+            <div id="coneLText" style="font-size: 0.8rem">85%</div>
+          </div>
+          <div class="cone-box">
+            <div style="font-size: 0.8rem; color: #4ade80">M-Cone (Green)</div>
+            <div class="bar-track">
+              <div
+                class="bar-fill"
+                id="coneM"
+                style="background: #22c55e; height: 10%"
+              ></div>
+            </div>
+            <div id="coneMText" style="font-size: 0.8rem">10%</div>
+          </div>
+          <div class="cone-box">
+            <div style="font-size: 0.8rem; color: #60a5fa">S-Cone (Blue)</div>
+            <div class="bar-track">
+              <div
+                class="bar-fill"
+                id="coneS"
+                style="background: #3b82f6; height: 0%"
+              ></div>
+            </div>
+            <div id="coneSText" style="font-size: 0.8rem">0%</div>
+          </div>
+        </div>
+      </div>
     </section>
     <hr />
     <section class="part2">
-      <span></span>
-      <h2></h2>
+      <h2>Part 2: Living 80ms in the Past (Flash-Lag &amp; Chronostasis)</h2>
       <p></p>
       <div></div>
     </section>
     <hr />
     <section class="part3">
-      <span></span>
-      <h2></h2>
+      <h2>Part 3: The Human Eye FPS Myth &amp; Sample-and-Hold Motion Blur</h2>
       <p></p>
       <div></div>
     </section>
     <hr />
     <section class="part4">
-      <span></span>
-      <h2></h2>
-      <p></p>
-      <div></div>
-    </section>
-    <hr />
-    <section class="part5">
-      <span></span>
-      <h2></h2>
+      <h2>Part 4: Impossible Chimerical Colors</h2>
       <p></p>
       <div></div>
     </section>
