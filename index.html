@@ -163,7 +163,7 @@
       <p>
         By the way, do you know that some humans are born with super vision!
         Yep, this is the same genetic mutation we talked about earlier, and No,
-        they cannot peak through walls or shoot lasers, but they can actually
+        they cannot peek through walls or shoot lasers, but they can actually
         see a lot more colors than anyone else. This is known as Tetrachromacy.
       </p>
       <p>
@@ -185,7 +185,9 @@
       </p>
       <div class="lab-card">
         <div class="lab-head">
-          <span class="lab-txt">Try adding different cones to make different colors:</span>
+          <span class="lab-txt"
+            >Try adding different cones to make different colors:</span
+          >
           <button onclick="triggerScreenYellowTrick()">
             Simulate Fake Yellow
           </button>
@@ -204,7 +206,7 @@
             >Target 2: Make Cyan (G+B)</span
           >
           <span class="target-pill" id="goal-magenta"
-            >Target 3: Invent Magenta (R+B)</span
+            >Target 3: Make Magenta (R+B)</span
           >
           <span class="target-pill" id="goal-white"
             >Target 4: Make Pure White</span
@@ -229,6 +231,10 @@
           </div>
         </div>
 
+        <p class="exp-txt">
+          Below you can also see how certain wavelengths trigger other colors
+          too.
+        </p>
         <div class="cone-bars">
           <div class="cone-box">
             <div style="font-size: 0.8rem; color: #f87171">L-Cone (Red)</div>
@@ -269,8 +275,123 @@
     <hr />
     <section class="part2">
       <h2>Part 2: Living 80ms in the Past (Flash-Lag &amp; Chronostasis)</h2>
-      <p></p>
-      <div></div>
+      <p>
+        I guess it's enough about colors. How about we talk about videos? Or
+        should I say...<em>*drumroll*</em>... Moving images!!
+      </p>
+      <p>
+        If you've ever seen a flipbook at work you would know how it creates an
+        illusion of moving images out of stationary images!
+      </p>
+      <div>
+        <div>
+          <p>This is a GIF:</p>
+          <img src="imgs/rickroll-roll.gif" alt="Rickrolled!" />
+        </div>
+        <div>
+          <p>This is what it's made of:</p>
+          <img src="imgs/rick_frames.png" alt="Rickrolled again!" />
+        </div>
+      </div>
+      <p>
+        But most of you are already aware of this, and if not, now you are! So,
+        Kudos reaching till here!
+      </p>
+      <p>"So what's new then?", you may ask!</p>
+      <p>
+        Did you know that the video you just saw is actually playing in the
+        future, while you are still looking at a previous frame.
+      </p>
+      <p>
+        You never actually experience the present moment. Because biological
+        nerves are slow compared to fiber-optic cables, your conscious vision
+        lags roughly 80 to 100 milliseconds behind reality and your brain uses
+        predictive algorithms and memory editing to hide the lag.
+      </p>
+      <p>
+        I want you to imagine a vertical bar moving smoothly across your screen.
+        At the exact millisecond it passes a stationary dot, the dot flashes
+        briefly. Even though both objects were at the exact same X/Y coordinates
+        at the moment of the flash, your eyes clearly see the moving bar as
+        being ahead of the flash.
+      </p>
+      <div class="lab-card">
+        <div class="lab-head">
+          <span class="lab-txt">Take a look below:</span>
+          <button id="revealFlashBtn" onclick="toggleFlashGuide()">
+            Show True Alignment Line
+          </button>
+        </div>
+        <p style="font-size: 0.9rem">
+          Watch the moving cyan bar pass the center dot. When the dot flashes
+          white, does the moving bar look ahead of the flash or lined up with
+          it?
+        </p>
+        <canvas id="flashLagCanvas" width="700" height="170"></canvas>
+      </div>
+      <p>
+        Now there are three theories that explain why this happens! Let's check
+        them out too:
+      </p>
+      <ol>
+        <li>
+          <p>
+            <strong>Motion Extrapolation</strong>: Because neural signals take
+            ~80ms to travel from retina to visual cortex, your brain calculates
+            the moving bar's velocity and renders where it will be 80ms in the
+            future so you can catch moving objects in real life. Sudden flashes
+            have no trajectory, so they don't get pushed forward.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Differential Latency</strong>: The visual system processes
+            continuous, predictable motion slightly faster than sudden,
+            unexpected flashes.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Postdiction</strong> Your brain doesn't render frames live,
+            it buffers ~80ms of incoming data after a flash before deciding what
+            picture to show your conscious mind. So it is basically opposite of
+            prediction.
+          </p>
+        </li>
+      </ol>
+      <p>
+        Now we know that everything you see has already happened on a screen.
+        Now we can also talk about how your brain tricks your eyes to delete the
+        blurry frames and replace them with the first thing you see next. This
+        is known as chronostasis. (Sounds like a cool superpower!)
+      </p>
+      <p>
+        Whenever your eyes flick rapidly from one point to another (a movement
+        called a saccade), the camera feed would look like a nauseating, blurry
+        whip-pan. To protect you, your brain deliberately shuts off conscious
+        visual processing during the eye movement. In scientific terms, we call
+        this the Saccadic Suppression.
+      </p>
+      <p>
+        When you quickly glance over at an analog wall clock or digital
+        stopwatch, the very first second often seems to hang frozen in time for
+        noticeably longer than a normal second.
+      </p>
+      <p>
+        To prevent you from noticing dozens of brief blackouts every minute, as
+        soon as your eyes land on the clock, your brain takes the clear image of
+        the clock hand and pastes it backward in time over the blank
+        gap—stretching that first second by up to 500ms.
+      </p>
+      <p>
+        If you want to experience Chronostasis, I want you to look at the + icon
+        for 3 seconds and then immediately look at the timer on the right:
+      </p>
+      <div class="timer">
+        <p>+</p>
+        <img src="imgs/timer.gif" alt="timer" />
+      </div>
+      <p>So, don't panic when you see a loading website stuck for a few milliseconds, that's probably chronostasis. But if it takes longer, get to some optimisation bro.</p>
     </section>
     <hr />
     <section class="part3">

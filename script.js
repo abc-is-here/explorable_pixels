@@ -8,6 +8,11 @@ const rSlider = document.getElementById("rSlider");
 const gSlider = document.getElementById("gSlider");
 const bSlider = document.getElementById("bSlider");
 
+const flCanvas = document.getElementById("flashLagCanvas");
+const flCtx = flCanvas.getContext("2d");
+let barX = 0;
+let showAlignLine = false;
+
 function setSubpixelMode(mode) {
   subpixelMode = mode;
   document
@@ -108,8 +113,6 @@ function drawMicroscope() {
 zoomSlider.addEventListener("input", drawMicroscope);
 drawMicroscope();
 
-
-
 function updateRGB() {
   const r = parseInt(rSlider.value, 10);
   const g = parseInt(gSlider.value, 10);
@@ -159,3 +162,54 @@ function triggerScreenYellowTrick() {
   el.addEventListener("input", updateRGB)
 );
 updateRGB();
+
+
+
+function toggleFlashGuide() {
+  showAlignLine = !showAlignLine;
+  document.getElementById("revealFlashBtn").textContent = showAlignLine
+    ? "Hide Alignment Line"
+    : "Show True Alignment Line";
+}
+
+function animateFlashLag() {
+  const w = flCanvas.width;
+  const h = flCanvas.height;
+  const centerX = w / 2;
+
+  flCtx.fillStyle = "#050608";
+  flCtx.fillRect(0, 0, w, h);
+
+  barX += 10;
+  if (barX > w + 40) barX = -40;
+
+  const isAligned = Math.abs(barX - centerX) < 6;
+
+  if (showAlignLine) {
+    flCtx.strokeStyle = "rgba(250, 204, 21, 0.35)";
+    flCtx.setLineDash([4, 4]);
+    flCtx.beginPath();
+    flCtx.moveTo(centerX, 0);
+    flCtx.lineTo(centerX, h);
+    flCtx.stroke();
+    flCtx.setLineDash([]);
+  }
+
+  flCtx.fillStyle = "#38bdf8";
+  flCtx.fillRect(barX - 6, 25, 12, 55);
+
+  flCtx.beginPath();
+  flCtx.arc(centerX, 120, isAligned ? 14 : 7, 0, Math.PI * 2);
+  flCtx.fillStyle = isAligned ? "#ffffff" : "#334155";
+  flCtx.fill();
+
+  if (isAligned) {
+    flCtx.fillStyle = "rgba(255, 255, 255, 0.25)";
+    flCtx.beginPath();
+    flCtx.arc(centerX, 120, 26, 0, Math.PI * 2);
+    flCtx.fill();
+  }
+
+  requestAnimationFrame(animateFlashLag);
+}
+animateFlashLag();
