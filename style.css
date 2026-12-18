@@ -1,0 +1,102 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #1a1a1a;
+  font-family: "Courier New";
+  line-height: 1.6;
+  color: #ececec;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 40px;
+}
+
+.hero-img {
+  width: 100%;
+  height: 60vh;
+  background-image: radial-gradient(
+      circle,
+      rgba(0, 0, 0, 0.15) 30%,
+      rgba(18, 20, 18, 0.88) 100%
+    ),
+    url("imgs/hero.png");
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  border-bottom: 2px solid #a1a189;
+}
+
+.hero-con {
+  background-color: rgba(20, 23, 20, 0.92);
+  border: 2px solid #a19f89;
+  padding: 24px 36px;
+  box-shadow: 8px 8px 0px #0d0f0d;
+  max-width: 90%;
+}
+
+.hero-con h2 {
+  font-size: clamp(1.5rem, 4vw, 2.8rem);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #edede0;
+  margin-bottom: 10px;
+}
+
+.hero-con p {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #a6a58c;
+}
+
+.badge {
+  margin-top: 24px;
+  margin-left: 1%;
+  padding: 6px 16px;
+  background-color: #262622;
+  border: 1px solid #a1a189;
+  color: #e6e5d5;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  box-shadow: 4px 4px 0px #0f0f0d;
+  align-self: self-start;
+}
+
+hr{
+    width: 80%;
+    margin: 0 auto;
+}
+
+.contents, .into, .part1, .part2, .part3, .part4, .part5{
+    max-width: 80%;
+    margin: 0 auto;
+}
+
+.contents{
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    line-height: 2.3rem;
+}
+
+.contents h2{
+    font-size: clamp(1.5rem, 4vw, 2.8rem);
+    margin-bottom: 24px;
+}
+
+.contents ol{
+    font-size: 1.2rem;
+    margin-bottom: 32px;
+}
